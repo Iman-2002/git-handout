@@ -1,22 +1,22 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:to_gether/to_gether/domain/repeat_interval.dart';
-import 'package:to_gether/to_gether/domain/todo.dart';
-import 'package:to_gether/to_gether/domain/todo_validator.dart';
-import 'package:to_gether/to_gether/domain/todo_validation_error.dart';
-
-// Diese Imports werden erst funktionieren,
-// wenn die Klassen später implementiert werden.
-// import 'package:todo_app/models/todo.dart';
+import 'package:to_gether/to_gether/todo/domain/model/enums/repeat_type.dart';
+import 'package:to_gether/to_gether/todo/domain/model/todo.dart';
+import 'package:to_gether/to_gether/todo/domain/validators/todo_validator.dart';
+import 'package:to_gether/to_gether/todo/domain/errors/todo_validation_error.dart';
+import 'package:to_gether/to_gether/todo/domain/valueobjects/repetition.dart';
 
 void main() {
   group('Todo Creation', () {
     test('gültiges Todo kann erstellt werden', () {
       final todo = Todo(
         id: '1',
-        name: 'Einkaufen',
+        ownerId: '1',
+        title: 'Einkaufen',
         description: 'Milch und Brot kaufen',
-        dueDate: DateTime.now().add(const Duration(days: 1)),
-        interval: RepeatInterval.weekly,
+        repetition: Repetition(
+          type: RepeatType.weekly,
+          endDate: DateTime.now().add(const Duration(days: 1)),
+        ),
       );
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
     });
@@ -24,24 +24,28 @@ void main() {
     test('Todo ohne Beschreibung kann erstellt werden', () {
       final todo = Todo(
         id: '1',
-        name: 'Einkaufen',
+        ownerId: '1',
+        title: 'Einkaufen',
         description: '',
-        dueDate: DateTime.now().add(const Duration(days: 1)),
-        interval: RepeatInterval.none,
+        repetition: Repetition(
+          type: RepeatType.none,
+          endDate: DateTime.now().add(const Duration(days: 1)),
+        ),
       );
-
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
     });
 
     test('Name darf nicht leer sein', () {
       final todo = Todo(
         id: '1',
-        name: '',
+        ownerId: '1',
+        title: '',
         description: 'Test',
-        dueDate: DateTime.now().add(const Duration(days: 1)),
-        interval: RepeatInterval.none,
+        repetition: Repetition(
+          type: RepeatType.none,
+          endDate: DateTime.now().add(const Duration(days: 1)),
+        ),
       );
-
     expect(
       TodoValidator.validate(todo),
       contains(TodoValidationError.nameEmpty),
@@ -51,10 +55,13 @@ void main() {
     test('Name darf nicht nur Leerzeichen enthalten', () {
       final todo = Todo(
           id: '1',
-          name: '     ',
+          ownerId: '1',
+          title: '     ',
           description: 'Test',
-          dueDate: DateTime.now().add(const Duration(days: 1)),
-          interval: RepeatInterval.none,
+          repetition: Repetition(
+            type: RepeatType.none,
+            endDate: DateTime.now().add(const Duration(days: 1)),
+          ),
       );
     expect(
       TodoValidator.validate(todo),
@@ -65,10 +72,13 @@ void main() {
     test('Name darf nicht nur Tabs enthalten', () {
       final todo = Todo(
           id: '1',
-          name: '\t\t\t',
+          ownerId: '1',
+          title: '\t\t\t',
           description: 'Test',
-          dueDate: DateTime.now().add(const Duration(days: 1)),
-          interval: RepeatInterval.none,
+          repetition: Repetition(
+            type: RepeatType.none,
+            endDate: DateTime.now().add(const Duration(days: 1)),
+          ),
       );
     expect(
       TodoValidator.validate(todo),
@@ -79,10 +89,13 @@ void main() {
     test('Name darf nicht nur Zeilen enthalten', () {
       final todo = Todo(
           id: '1',
-          name: '\n\n\n',
+          ownerId: '1',
+          title: '\n\n\n',
           description: 'Test',
-          dueDate: DateTime.now().add(const Duration(days: 1)),
-          interval: RepeatInterval.none,
+          repetition: Repetition(
+            type: RepeatType.none,
+            endDate: DateTime.now().add(const Duration(days: 1)),
+          ),
       );
     expect(
       TodoValidator.validate(todo),
@@ -93,12 +106,14 @@ void main() {
     test('Name mit einem Zeichen ist gültig', () {
       final todo = Todo(
         id: '1',
-        name: 'A',
+        ownerId: '1',
+        title: 'A',
         description: '',
-        dueDate: DateTime.now().add(const Duration(days: 1)),
-        interval: RepeatInterval.none,
+        repetition: Repetition(
+          type: RepeatType.none,
+          endDate: DateTime.now().add(const Duration(days: 1)),
+        ),
       );
-
         expect(
           TodoValidator.validate(todo).isEmpty,
           isTrue,
@@ -108,10 +123,13 @@ void main() {
     test('Name mit maximaler Länge ist gültig', () {
       final todo = Todo(
         id: '1',
-        name: 'A' * 100,
+        ownerId: '1',
+        title: 'A' * 100,
         description: '',
-        dueDate: DateTime.now().add(const Duration(days: 1)),
-        interval: RepeatInterval.none,
+        repetition: Repetition(
+          type: RepeatType.none,
+          endDate: DateTime.now().add(const Duration(days: 1)),
+        ),
       );
 
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
@@ -120,10 +138,13 @@ void main() {
     test('Name mit mehr als 100 Zeichen ist ungültig', () {
       final todo = Todo(
           id: '1',
-          name: 'A' * 101,
+          ownerId: '1',
+          title: 'A' * 101,
           description: '',
-          dueDate: DateTime.now().add(const Duration(days: 1)),
-          interval: RepeatInterval.none,
+          repetition: Repetition(
+            type: RepeatType.none,
+            endDate: DateTime.now().add(const Duration(days: 1)),
+          ),
       );
     expect(
       TodoValidator.validate(todo),
@@ -134,10 +155,13 @@ void main() {
     test('Beschreibung mit mehr als 5000 Zeichen ist ungültig', () {
       final todo = Todo(
           id: '1',
-          name: 'Einkaufen',
+          ownerId: '1',
+          title: 'Einkaufen',
           description: 'A' * 5001,
-          dueDate: DateTime.now().add(const Duration(days: 1)),
-          interval: RepeatInterval.none,
+          repetition: Repetition(
+            type: RepeatType.none,
+            endDate: DateTime.now().add(const Duration(days: 1)),
+          ),
       );
     expect(
       TodoValidator.validate(todo),
@@ -148,10 +172,13 @@ void main() {
     test('Fälligkeitsdatum heute ist gültig', () {
       final todo = Todo(
         id: '1',
-        name: 'Einkaufen',
+        ownerId: '1',
+        title: 'Einkaufen',
         description: '',
-        dueDate: DateTime.now(),
-        interval: RepeatInterval.none,
+        repetition: Repetition(
+          type: RepeatType.none,
+          endDate: DateTime.now(),
+        ),
       );
 
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
@@ -160,10 +187,13 @@ void main() {
     test('Fälligkeitsdatum in der Zukunft ist gültig', () {
       final todo = Todo(
         id: '1',
-        name: 'Einkaufen',
+        ownerId: '1',
+        title: 'Einkaufen',
         description: '',
-        dueDate: DateTime.now().add(const Duration(days: 30)),
-        interval: RepeatInterval.none,
+        repetition: Repetition(
+          type: RepeatType.none,
+          endDate: DateTime.now().add(const Duration(days: 1)),
+        ),
       );
 
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
@@ -172,10 +202,13 @@ void main() {
     test('Fälligkeitsdatum in der Vergangenheit ist ungültig', () {
       final todo = Todo(
         id: '1',
-        name: 'Einkaufen',
+        ownerId: '1',
+        title: 'Einkaufen',
         description: '',
-        dueDate: DateTime.now().subtract(const Duration(days: 1)),
-        interval: RepeatInterval.none,
+        repetition: Repetition(
+          type: RepeatType.none,
+          endDate: DateTime.now().subtract(const Duration(days: 1)),
+        ),
       );
       expect(
         TodoValidator.validate(todo),
@@ -187,12 +220,14 @@ void main() {
     test('ID wird automatisch vergeben', () {
       final todo = Todo(
         id: '1',
-        name: 'Einkaufen',
+        ownerId: '1',
+        title: 'Einkaufen',
         description: '',
-        dueDate: DateTime.now().add(const Duration(days: 1)),
-        interval: RepeatInterval.none,
+        repetition: Repetition(
+          type: RepeatType.none,
+          endDate: DateTime.now().add(const Duration(days: 1)),
+        ),
       );
-
       expect(todo.id, isNotNull);
     });
 

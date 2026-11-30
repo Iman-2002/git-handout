@@ -1,5 +1,5 @@
-import 'todo.dart';
-import 'todo_validation_error.dart';
+import '../model/todo.dart';
+import '../errors/todo_validation_error.dart';
 
 class TodoValidator {
   static const maxNameLength = 100;
@@ -11,11 +11,11 @@ class TodoValidator {
   final errors = <TodoValidationError>[];
 
     // Name
-    if (todo.name.trim().isEmpty) {
+    if (todo.title.trim().isEmpty) {
       errors.add(TodoValidationError.nameEmpty);
     }
 
-    if (todo.name.length > maxNameLength) {
+    if (todo.title.length > maxNameLength) {
       errors.add(TodoValidationError.nameTooLong);
     }
 
@@ -34,9 +34,9 @@ class TodoValidator {
     );
 
     final normalizedDueDate = DateTime(
-      todo.dueDate.year,
-      todo.dueDate.month,
-      todo.dueDate.day,
+      todo.repetition?.endDate.year ?? today.year,
+      todo.repetition?.endDate.month ?? today.month,
+      todo.repetition?.endDate.day ?? today.day,
     );
 
     if (normalizedDueDate.isBefore(normalizedToday)) {

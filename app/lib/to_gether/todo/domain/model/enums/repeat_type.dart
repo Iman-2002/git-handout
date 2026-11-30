@@ -1,4 +1,4 @@
-enum RepeatInterval {
+enum RepeatType {
   none,
   daily,
   weekly,
