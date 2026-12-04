@@ -34,9 +34,9 @@ class TodoValidator {
     );
 
     final normalizedDueDate = DateTime(
-      todo.repetition?.endDate.year ?? today.year,
-      todo.repetition?.endDate.month ?? today.month,
-      todo.repetition?.endDate.day ?? today.day,
+      todo.dueDate.year,
+      todo.dueDate.month,
+      todo.dueDate.day,
     );
 
     if (normalizedDueDate.isBefore(normalizedToday)) {

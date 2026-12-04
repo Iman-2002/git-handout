@@ -8,6 +8,7 @@ class Todo {
 
   String title;
   String? description;
+  final DateTime dueDate;
 
   TodoStatus status;
 
@@ -19,6 +20,7 @@ class Todo {
     required this.id,
     required this.ownerId,
     required this.title,
+    required this.dueDate,
     this.description,
     this.status = TodoStatus.open,
     this.repetition,

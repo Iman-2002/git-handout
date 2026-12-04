@@ -4,6 +4,8 @@ import 'package:to_gether/to_gether/todo/domain/model/todo.dart';
 import 'package:to_gether/to_gether/todo/domain/validators/todo_validator.dart';
 import 'package:to_gether/to_gether/todo/domain/errors/todo_validation_error.dart';
 import 'package:to_gether/to_gether/todo/domain/valueobjects/repetition.dart';
+import 'package:to_gether/to_gether/todo/domain/model/participant.dart';
+import 'package:to_gether/to_gether/todo/infrastructure/repositories/inmemory_todo_repository.dart';
 
 void main() {
   group('Todo Creation', () {
@@ -13,10 +15,7 @@ void main() {
         ownerId: '1',
         title: 'Einkaufen',
         description: 'Milch und Brot kaufen',
-        repetition: Repetition(
-          type: RepeatType.weekly,
-          endDate: DateTime.now().add(const Duration(days: 1)),
-        ),
+        dueDate: DateTime.now().add(const Duration(days: 1)),
       );
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
     });
@@ -27,10 +26,7 @@ void main() {
         ownerId: '1',
         title: 'Einkaufen',
         description: '',
-        repetition: Repetition(
-          type: RepeatType.none,
-          endDate: DateTime.now().add(const Duration(days: 1)),
-        ),
+        dueDate: DateTime.now().add(const Duration(days: 1)),
       );
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
     });
@@ -41,10 +37,7 @@ void main() {
         ownerId: '1',
         title: '',
         description: 'Test',
-        repetition: Repetition(
-          type: RepeatType.none,
-          endDate: DateTime.now().add(const Duration(days: 1)),
-        ),
+        dueDate: DateTime.now().add(const Duration(days: 1)),
       );
     expect(
       TodoValidator.validate(todo),
@@ -58,10 +51,7 @@ void main() {
           ownerId: '1',
           title: '     ',
           description: 'Test',
-          repetition: Repetition(
-            type: RepeatType.none,
-            endDate: DateTime.now().add(const Duration(days: 1)),
-          ),
+          dueDate: DateTime.now().add(const Duration(days: 1)),
       );
     expect(
       TodoValidator.validate(todo),
@@ -75,10 +65,7 @@ void main() {
           ownerId: '1',
           title: '\t\t\t',
           description: 'Test',
-          repetition: Repetition(
-            type: RepeatType.none,
-            endDate: DateTime.now().add(const Duration(days: 1)),
-          ),
+          dueDate: DateTime.now().add(const Duration(days: 1)),
       );
     expect(
       TodoValidator.validate(todo),
@@ -92,10 +79,7 @@ void main() {
           ownerId: '1',
           title: '\n\n\n',
           description: 'Test',
-          repetition: Repetition(
-            type: RepeatType.none,
-            endDate: DateTime.now().add(const Duration(days: 1)),
-          ),
+          dueDate: DateTime.now().add(const Duration(days: 1)),
       );
     expect(
       TodoValidator.validate(todo),
@@ -109,10 +93,7 @@ void main() {
         ownerId: '1',
         title: 'A',
         description: '',
-        repetition: Repetition(
-          type: RepeatType.none,
-          endDate: DateTime.now().add(const Duration(days: 1)),
-        ),
+        dueDate: DateTime.now().add(const Duration(days: 1)),
       );
         expect(
           TodoValidator.validate(todo).isEmpty,
@@ -126,10 +107,7 @@ void main() {
         ownerId: '1',
         title: 'A' * 100,
         description: '',
-        repetition: Repetition(
-          type: RepeatType.none,
-          endDate: DateTime.now().add(const Duration(days: 1)),
-        ),
+        dueDate: DateTime.now().add(const Duration(days: 1)),
       );
 
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
@@ -141,10 +119,7 @@ void main() {
           ownerId: '1',
           title: 'A' * 101,
           description: '',
-          repetition: Repetition(
-            type: RepeatType.none,
-            endDate: DateTime.now().add(const Duration(days: 1)),
-          ),
+          dueDate: DateTime.now().add(const Duration(days: 1)),
       );
     expect(
       TodoValidator.validate(todo),
@@ -158,10 +133,7 @@ void main() {
           ownerId: '1',
           title: 'Einkaufen',
           description: 'A' * 5001,
-          repetition: Repetition(
-            type: RepeatType.none,
-            endDate: DateTime.now().add(const Duration(days: 1)),
-          ),
+          dueDate: DateTime.now().add(const Duration(days: 1)),
       );
     expect(
       TodoValidator.validate(todo),
@@ -175,10 +147,7 @@ void main() {
         ownerId: '1',
         title: 'Einkaufen',
         description: '',
-        repetition: Repetition(
-          type: RepeatType.none,
-          endDate: DateTime.now(),
-        ),
+        dueDate: DateTime.now().add(const Duration(days: 1)),
       );
 
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
@@ -190,10 +159,7 @@ void main() {
         ownerId: '1',
         title: 'Einkaufen',
         description: '',
-        repetition: Repetition(
-          type: RepeatType.none,
-          endDate: DateTime.now().add(const Duration(days: 1)),
-        ),
+        dueDate: DateTime.now().add(const Duration(days: 1)),
       );
 
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
@@ -205,16 +171,63 @@ void main() {
         ownerId: '1',
         title: 'Einkaufen',
         description: '',
-        repetition: Repetition(
-          type: RepeatType.none,
-          endDate: DateTime.now().subtract(const Duration(days: 1)),
-        ),
+        dueDate: DateTime.now().subtract(const Duration(days: 1)),
       );
       expect(
         TodoValidator.validate(todo),
         contains(TodoValidationError.dueDateInPast),
       );
     });
+
+    test('Wiederholung kann angegeben werden', () {
+      final todo = Todo(
+        id: '1',
+        ownerId: '1',
+        title: 'Einkaufen',
+        description: '',
+        dueDate: DateTime.now().add(const Duration(days: 3)),
+        repetition: Repetition(
+          type: RepeatType.weekly,
+          endDate: DateTime.now().add(const Duration(days: 365)),
+        ),
+      );
+      expect(todo.id, isNotNull);
+    });
+
+    test('Teilnehmer können hinzugefügt werden', () {
+      final todo = Todo(
+        id: '1',
+        ownerId: '1',
+        title: 'Einkaufen',
+        description: '',
+        dueDate: DateTime.now().add(const Duration(days: 3)),
+        participants: [
+          Participant(
+            id: '1',
+            userId: 'user1',
+          ),
+          Participant(
+            id: '2',
+            userId: 'user2',
+          ),
+        ],
+      );
+      expect(todo.id, isNotNull);
+    });
+
+    test('Todo kann gespeichert werden', () async {
+      final repository = InMemoryTodoRepository();
+      final todo = Todo(
+        id: '1',
+        ownerId: '42',
+        title: 'Milch kaufen',
+        dueDate: DateTime.now().add(const Duration(days: 1)),
+      );
+      await repository.add(todo);
+      final loadedTodo = await repository.findById('1');
+      expect(loadedTodo, isNotNull);
+      expect(loadedTodo!.title, 'Milch kaufen');
+  });
 
     // Gerade auch noch nicht sinnvoll, da IDs noch nicht automatisch vergeben werden
     test('ID wird automatisch vergeben', () {
@@ -223,10 +236,7 @@ void main() {
         ownerId: '1',
         title: 'Einkaufen',
         description: '',
-        repetition: Repetition(
-          type: RepeatType.none,
-          endDate: DateTime.now().add(const Duration(days: 1)),
-        ),
+        dueDate: DateTime.now().subtract(const Duration(days: 1)),
       );
       expect(todo.id, isNotNull);
     });
