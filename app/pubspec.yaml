@@ -36,6 +36,9 @@ dependencies:
   cupertino_icons: ^2.0.0
   material_ui: ^1.11.0
 
+  # uuid package for generating unique identifiers
+  uuid: ^4.5.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

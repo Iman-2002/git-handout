@@ -1,9 +1,11 @@
 import '../model/enums/todo_status.dart';
 import '../valueobjects/repetition.dart';
 import 'participant.dart';
+import '../valueobjects/todo_id.dart';
 
 class Todo {
-  final String id;
+  //final String id;
+  final TodoId id;
   final String ownerId;
 
   String title;
