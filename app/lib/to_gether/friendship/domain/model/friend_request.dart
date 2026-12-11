@@ -1,12 +1,12 @@
-import '../../../identity/domain/model/User_Identity.dart';
+import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
 import '../valueobjects/request_id.dart';
 import 'enums/request_status.dart';
 
 class FriendRequest {
   final RequestId id;
 
-  final User senderId;
-  final User receiverId;
+  final UserId senderId;
+  final UserId receiverId;
 
   RequestStatus status;
 
@@ -18,8 +18,8 @@ class FriendRequest {
   });
 
   factory FriendRequest.create({
-    required User senderId,
-    required User receiverId,
+    required UserId senderId,
+    required UserId receiverId,
   }) {
     return FriendRequest(
       id: RequestId.generate(),
