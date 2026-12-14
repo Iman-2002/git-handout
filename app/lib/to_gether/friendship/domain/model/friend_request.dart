@@ -1,5 +1,5 @@
 import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
-import '../valueobjects/request_id.dart';
+import '../valueobjects/friendship_request_id.dart';
 import 'enums/request_status.dart';
 
 class FriendRequest {

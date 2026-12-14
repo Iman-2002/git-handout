@@ -1,4 +1,4 @@
-import '../../domain/model/User_Identity.dart';
+import '../../domain/model/user.dart';
 import 'user_repository.dart';
 import '../../domain/valueobjects/user_id.dart';
 

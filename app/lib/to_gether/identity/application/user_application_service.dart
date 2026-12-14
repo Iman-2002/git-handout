@@ -1,4 +1,4 @@
-import '../domain/model/User_Identity.dart';
+import '../domain/model/user.dart';
 import '../infrastructure/repositories/user_repository.dart';
 
 class UserApplicationService {

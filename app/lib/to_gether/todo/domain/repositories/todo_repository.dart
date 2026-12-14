@@ -1,5 +1,5 @@
-import '../../domain/model/todo.dart';
-import '../../domain/valueobjects/todo_id.dart';
+import '../model/todo.dart';
+import '../valueobjects/todo_id.dart';
 
 abstract interface class TodoRepository {
   Future<void> add(Todo todo);
@@ -7,4 +7,6 @@ abstract interface class TodoRepository {
   Future<Todo?> findById(TodoId id);
 
   Future<void> remove(TodoId id);
+
+  Future<void> update(Todo todo);
 }
