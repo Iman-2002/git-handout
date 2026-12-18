@@ -5,7 +5,7 @@ import '../../domain/repositories/friend_request_repo.dart';
 import '../../domain/model/enums/request_status.dart';
 
 class InMemoryFriendRequestRepository
-    implements FriendRequestRepository {
+    implements FriendRequestRepository{
 
   final Map<RequestId, FriendRequest>
       _requests = {};
@@ -37,4 +37,5 @@ class InMemoryFriendRequestRepository
         )
         .toList();
   }
+
 }

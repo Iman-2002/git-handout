@@ -15,14 +15,16 @@ class TodoApplicationService {
   });
 
   Future<Todo> createTodo({
-  required String title,
-  required String description,
-  required UserId creatorId,
+    required String title,
+    required String description,
+    required DateTime dueDate,
+    required UserId creatorId,
   }) async {
   final todo = Todo.create(
     title: title,
     description: description,
-    creatorId: creatorId,
+    dueDate: dueDate,
+    ownerId: creatorId,
   );
   await todoRepository.add(todo);
   return todo;
@@ -125,13 +127,14 @@ class TodoApplicationService {
     await todoRepository.add(todo);
   }
 
-  Future<void> completeTodo(
-  TodoId id,
-  ) async {
+  Future<void> completeTodo({
+    required TodoId todoId,
+    required UserId userId,
+  }) async {
 
     final todo =
         await todoRepository.findById(
-      id,
+      todoId,
     );
 
     if (todo == null) {
@@ -140,9 +143,11 @@ class TodoApplicationService {
       );
     }
 
-    todo.complete();
+    todo.completeForParticipant(
+      userId,
+    );
 
-    await todoRepository.add(todo);
+    await todoRepository.update(todo);
   }
 
 }
