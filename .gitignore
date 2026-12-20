@@ -18,3 +18,5 @@ build/
 .flutter-plugins
 .flutter-plugins-dependencies
 .packages
+hello_flutter/android/local.properties
+hello_flutter/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
