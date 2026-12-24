@@ -4,6 +4,9 @@ import '../domain/model/todo.dart';
 import '../../identity/domain/valueobjects/user_id.dart';
 import '../domain/valueobjects/todo_id.dart';
 
+import 'package:flutter_aop/flutter_aop.dart';
+part 'todo_application_service.aop.dart';
+
 class TodoApplicationService {
   final TodoRepository todoRepository;
 
@@ -30,6 +33,7 @@ class TodoApplicationService {
   return todo;
   }
 
+  @Aop(tag: 'monitoring')
   Future<Todo?> findTodo(
   TodoId id,
   ) async {
@@ -124,7 +128,7 @@ class TodoApplicationService {
 
     todo.declineInvitation(userId);
 
-    await todoRepository.add(todo);
+    await todoRepository.update(todo);
   }
 
   Future<void> completeTodo({

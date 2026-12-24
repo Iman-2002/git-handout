@@ -1,7 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'flutter_aop_bootstrap.g.dart';
+
+import 'to_gether/shared/infrastructure/monitoring/monotoring_aspect.dart';
+
 void main() {
-  runApp(const MyApp());
+
+  WidgetsFlutterBinding.ensureInitialized();
+
+  runFlutterAopBootstrap();
+
+  MonitoringAspect.register();
+
+  runApp(
+    const MyApp(),
+  );
 }
 
 class MyApp extends StatelessWidget {

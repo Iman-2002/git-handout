@@ -2,7 +2,7 @@ import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
 import '../../domain/valueobjects/friendship_id.dart';
 import '../../domain/model/friendship.dart';
 import '../../domain/repositories/friendship_repo.dart';
-import '../../domain/ports/frienship_lookup_port.dart';
+import '../../../todo/domain/ports/friendship_lookup_port.dart';
 
 class InMemoryFriendshipRepository
     implements FriendshipRepository,
