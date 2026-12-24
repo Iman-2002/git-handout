@@ -1,8 +1,9 @@
 import '../../domain/model/todo.dart';
-import 'todo_repository.dart';
+import '../../domain/repositories/todo_repository.dart';
+import '../../domain/valueobjects/todo_id.dart';
 
 class InMemoryTodoRepository implements TodoRepository {
-  final Map<String, Todo> _todos = {};
+  final Map<TodoId, Todo> _todos = {};
 
   @override
   Future<void> add(Todo todo) async {
@@ -10,12 +11,17 @@ class InMemoryTodoRepository implements TodoRepository {
   }
 
   @override
-  Future<Todo?> findById(String id) async {
+  Future<Todo?> findById(TodoId id) async {
     return _todos[id];
   }
 
   @override
-  Future<void> remove(String id) async {
+  Future<void> remove(TodoId id) async {
     _todos.remove(id);
+  }
+
+  @override
+  Future<void> update(Todo todo) async {
+    _todos[todo.id] = todo;
   }
 }

@@ -6,13 +6,15 @@ import 'package:to_gether/to_gether/todo/domain/errors/todo_validation_error.dar
 import 'package:to_gether/to_gether/todo/domain/valueobjects/repetition.dart';
 import 'package:to_gether/to_gether/todo/domain/model/participant.dart';
 import 'package:to_gether/to_gether/todo/infrastructure/repositories/inmemory_todo_repository.dart';
+import 'package:to_gether/to_gether/todo/domain/valueobjects/todo_id.dart';
+import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
 
 void main() {
   group('Todo Creation', () {
     test('gültiges Todo kann erstellt werden', () {
       final todo = Todo(
-        id: '1',
-        ownerId: '1',
+        id: TodoId.generate(),
+        ownerId: UserId.create(),
         title: 'Einkaufen',
         description: 'Milch und Brot kaufen',
         dueDate: DateTime.now().add(const Duration(days: 1)),
@@ -22,8 +24,8 @@ void main() {
 
     test('Todo ohne Beschreibung kann erstellt werden', () {
       final todo = Todo(
-        id: '1',
-        ownerId: '1',
+        id: TodoId.generate(),
+        ownerId: UserId.create(),
         title: 'Einkaufen',
         description: '',
         dueDate: DateTime.now().add(const Duration(days: 1)),
@@ -33,8 +35,8 @@ void main() {
 
     test('Name darf nicht leer sein', () {
       final todo = Todo(
-        id: '1',
-        ownerId: '1',
+        id: TodoId.generate(),
+        ownerId: UserId.create(),
         title: '',
         description: 'Test',
         dueDate: DateTime.now().add(const Duration(days: 1)),
@@ -47,8 +49,8 @@ void main() {
 
     test('Name darf nicht nur Leerzeichen enthalten', () {
       final todo = Todo(
-          id: '1',
-          ownerId: '1',
+          id: TodoId.generate(),
+          ownerId: UserId.create(),
           title: '     ',
           description: 'Test',
           dueDate: DateTime.now().add(const Duration(days: 1)),
@@ -61,8 +63,8 @@ void main() {
 
     test('Name darf nicht nur Tabs enthalten', () {
       final todo = Todo(
-          id: '1',
-          ownerId: '1',
+          id: TodoId.generate(),
+          ownerId: UserId.create(),
           title: '\t\t\t',
           description: 'Test',
           dueDate: DateTime.now().add(const Duration(days: 1)),
@@ -75,8 +77,8 @@ void main() {
 
     test('Name darf nicht nur Zeilen enthalten', () {
       final todo = Todo(
-          id: '1',
-          ownerId: '1',
+          id: TodoId.generate(),
+          ownerId: UserId.create(),
           title: '\n\n\n',
           description: 'Test',
           dueDate: DateTime.now().add(const Duration(days: 1)),
@@ -89,8 +91,8 @@ void main() {
 
     test('Name mit einem Zeichen ist gültig', () {
       final todo = Todo(
-        id: '1',
-        ownerId: '1',
+        id: TodoId.generate(),
+        ownerId: UserId.create(),
         title: 'A',
         description: '',
         dueDate: DateTime.now().add(const Duration(days: 1)),
@@ -103,8 +105,8 @@ void main() {
 
     test('Name mit maximaler Länge ist gültig', () {
       final todo = Todo(
-        id: '1',
-        ownerId: '1',
+        id: TodoId.generate(),
+        ownerId: UserId.create(),
         title: 'A' * 100,
         description: '',
         dueDate: DateTime.now().add(const Duration(days: 1)),
@@ -115,8 +117,8 @@ void main() {
 
     test('Name mit mehr als 100 Zeichen ist ungültig', () {
       final todo = Todo(
-          id: '1',
-          ownerId: '1',
+          id: TodoId.generate(),
+          ownerId: UserId.create(),
           title: 'A' * 101,
           description: '',
           dueDate: DateTime.now().add(const Duration(days: 1)),
@@ -129,8 +131,8 @@ void main() {
 
     test('Beschreibung mit mehr als 5000 Zeichen ist ungültig', () {
       final todo = Todo(
-          id: '1',
-          ownerId: '1',
+          id: TodoId.generate(),
+          ownerId: UserId.create(),
           title: 'Einkaufen',
           description: 'A' * 5001,
           dueDate: DateTime.now().add(const Duration(days: 1)),
@@ -143,8 +145,8 @@ void main() {
 
     test('Fälligkeitsdatum heute ist gültig', () {
       final todo = Todo(
-        id: '1',
-        ownerId: '1',
+        id: TodoId.generate(),
+        ownerId: UserId.create(),
         title: 'Einkaufen',
         description: '',
         dueDate: DateTime.now().add(const Duration(days: 1)),
@@ -155,8 +157,8 @@ void main() {
 
     test('Fälligkeitsdatum in der Zukunft ist gültig', () {
       final todo = Todo(
-        id: '1',
-        ownerId: '1',
+        id: TodoId.generate(),
+        ownerId: UserId.create(),
         title: 'Einkaufen',
         description: '',
         dueDate: DateTime.now().add(const Duration(days: 1)),
@@ -167,8 +169,8 @@ void main() {
 
     test('Fälligkeitsdatum in der Vergangenheit ist ungültig', () {
       final todo = Todo(
-        id: '1',
-        ownerId: '1',
+        id: TodoId.generate(),
+        ownerId: UserId.create(),
         title: 'Einkaufen',
         description: '',
         dueDate: DateTime.now().subtract(const Duration(days: 1)),
@@ -181,8 +183,8 @@ void main() {
 
     test('Wiederholung kann angegeben werden', () {
       final todo = Todo(
-        id: '1',
-        ownerId: '1',
+        id: TodoId.generate(),
+        ownerId: UserId.create(),
         title: 'Einkaufen',
         description: '',
         dueDate: DateTime.now().add(const Duration(days: 3)),
@@ -196,19 +198,19 @@ void main() {
 
     test('Teilnehmer können hinzugefügt werden', () {
       final todo = Todo(
-        id: '1',
-        ownerId: '1',
+        id: TodoId.generate(),
+        ownerId: UserId.create(),
         title: 'Einkaufen',
         description: '',
         dueDate: DateTime.now().add(const Duration(days: 3)),
         participants: [
           Participant(
-            id: '1',
-            userId: 'user1',
+            //id: "1",
+            userId: UserId.create(),
           ),
           Participant(
-            id: '2',
-            userId: 'user2',
+            //id: "2",
+            userId: UserId.create(),
           ),
         ],
       );
@@ -218,22 +220,21 @@ void main() {
     test('Todo kann gespeichert werden', () async {
       final repository = InMemoryTodoRepository();
       final todo = Todo(
-        id: '1',
-        ownerId: '42',
+        id: TodoId.generate(),
+        ownerId: UserId.create(),
         title: 'Milch kaufen',
         dueDate: DateTime.now().add(const Duration(days: 1)),
       );
       await repository.add(todo);
-      final loadedTodo = await repository.findById('1');
+      final loadedTodo = await repository.findById(todo.id);
       expect(loadedTodo, isNotNull);
       expect(loadedTodo!.title, 'Milch kaufen');
   });
 
-    // Gerade auch noch nicht sinnvoll, da IDs noch nicht automatisch vergeben werden
     test('ID wird automatisch vergeben', () {
       final todo = Todo(
-        id: '1',
-        ownerId: '1',
+        id: TodoId.generate(),
+        ownerId: UserId.create(),
         title: 'Einkaufen',
         description: '',
         dueDate: DateTime.now().subtract(const Duration(days: 1)),
