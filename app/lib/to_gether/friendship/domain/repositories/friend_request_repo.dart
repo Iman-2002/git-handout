@@ -13,4 +13,10 @@ abstract interface class FriendRequestRepository {
       findOpenRequestsForUser(
     UserId userId,
   );
+
+  Future<bool> existsPendingRequest(
+  UserId senderId,
+  UserId receiverId,
+  );
+  
 }

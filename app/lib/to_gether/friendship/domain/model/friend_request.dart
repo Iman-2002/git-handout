@@ -1,6 +1,7 @@
 import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
 import '../valueobjects/friendship_request_id.dart';
 import 'enums/request_status.dart';
+import '../validators/friendship_validator.dart';
 
 class FriendRequest {
   final RequestId id;
@@ -30,10 +31,30 @@ class FriendRequest {
   }
 
   void accept() {
+    final errors = FriendshipValidator.validateStatusChange(
+    currentStatus: status,
+    );
+
+    if (errors.isNotEmpty) {
+      throw StateError(
+        'Freundschaftsanfrage kann nicht angenommen werden: $errors',
+      );
+    }
+
     status = RequestStatus.accepted;
   }
 
   void decline() {
+    final errors = FriendshipValidator.validateStatusChange(
+    currentStatus: status,
+    );
+
+    if (errors.isNotEmpty) {
+      throw StateError(
+        'Freundschaftsanfrage kann nicht abgelehnt werden: $errors',
+      );
+    }
+
     status = RequestStatus.declined;
-  }
+    }
 }
