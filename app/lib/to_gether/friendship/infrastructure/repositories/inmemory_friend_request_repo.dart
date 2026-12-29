@@ -38,4 +38,21 @@ class InMemoryFriendRequestRepository
         .toList();
   }
 
+  @override
+  Future<bool> existsPendingRequest(
+    UserId senderId,
+    UserId receiverId,
+  ) async {
+    return _requests.values.any(
+      (request) =>
+          request.status == RequestStatus.pending &&
+          (
+            (request.senderId == senderId &&
+                request.receiverId == receiverId) ||
+            (request.senderId == receiverId &&
+                request.receiverId == senderId)
+          ),
+    );
+  }
+
 }

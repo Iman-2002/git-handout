@@ -4,6 +4,10 @@ import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'to_gether/todo/presentations/pages/login_page.dart';
 
+import 'flutter_aop_bootstrap.g.dart';
+
+import 'to_gether/shared/infrastructure/monitoring/monotoring_aspect.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -11,7 +15,16 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  runApp(const MyApp());
+
+  WidgetsFlutterBinding.ensureInitialized();
+
+  runFlutterAopBootstrap();
+
+  MonitoringAspect.register();
+
+  runApp(
+    const MyApp(),
+  );
 }
 
 class MyApp extends StatelessWidget {
