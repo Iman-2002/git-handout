@@ -18,3 +18,4 @@ build/
 .flutter-plugins
 .flutter-plugins-dependencies
 .packages
+hello_flutter/android/local.properties
