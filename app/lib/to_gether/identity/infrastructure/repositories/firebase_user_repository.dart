@@ -1,8 +1,8 @@
 // infrastructure/repositories/firebase_user_repository.dart
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import '../../domain/model/user.dart';
-import '../../domain/repositories/user_repository.dart';
+import '../../../identity/domain/model/user.dart';
+import '../../../identity/domain/repositories/user_repository.dart';
 
 class FirebaseUserRepository implements UserRepository {
   final FirebaseFirestore firestore;

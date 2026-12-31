@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart' as fb_auth;
 
-import '../../domain/model/user.dart';
-import '../../domain/repositories/user_repository.dart';
+import '../../identity/domain/model/user.dart';
+import '../../identity/domain/repositories/user_repository.dart';
 
 class AuthApplicationService {
   final UserRepository userRepository;

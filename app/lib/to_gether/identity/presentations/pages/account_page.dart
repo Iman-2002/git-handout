@@ -1,10 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart' as fb_auth;
 import 'package:material_ui/material_ui.dart';
-import 'package:to_gether/to_gether/todo/presentations/pages/login_page.dart';
+import 'package:to_gether/to_gether/identity/presentations/pages/login_page.dart';
 
-import '../../application/services/auth_application_service.dart';
-import '../../application/services/user_application_service.dart';
+import '../../application/auth_application_service.dart';
+import '../../application/user_application_service.dart';
 import '../../infrastructure/repositories/firebase_user_repository.dart';
 
 class AccountPage extends StatefulWidget {
