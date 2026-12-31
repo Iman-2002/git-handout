@@ -6,7 +6,7 @@ import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
 void main() {
   group('Todo Save', () {
 
-    test('Todo kann gespeichert werden', () async {
+    test('Todo can be saved', () async {
       final ownerId = UserId.create();
       final repository = InMemoryTodoRepository();
       final todo = Todo.create(

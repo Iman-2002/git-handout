@@ -24,7 +24,7 @@ void main() {
       );
     });
 
-    test('Gültige Freundschaftsanfrage wird gespeichert', () async {
+    test('Valid friend request is saved', () async {
       final senderId = UserId.create();
       final receiverId = UserId.create();
 
@@ -43,7 +43,7 @@ void main() {
       expect(requests.first.status, RequestStatus.pending);
     });
 
-    test('Benutzer kann sich nicht selbst eine Anfrage senden', () async {
+    test('User cannot send a request to themselves', () async {
       final userId = UserId.create();
 
       await expectLater(
@@ -60,7 +60,7 @@ void main() {
       expect(requests, isEmpty);
     });
 
-    test('Doppelte offene Freundschaftsanfrage wird verhindert', () async {
+    test('Duplicate open friend request is prevented', () async {
       final senderId = UserId.create();
       final receiverId = UserId.create();
 
@@ -83,7 +83,7 @@ void main() {
       expect(requests, hasLength(1));
     });
 
-    test('Gegenläufige offene Anfrage wird verhindert', () async {
+    test('Mutual open request is prevented', () async {
       final senderId = UserId.create();
       final receiverId = UserId.create();
 
@@ -101,7 +101,7 @@ void main() {
       );
     });
 
-    test('Bereits befreundete Benutzer können keine Anfrage senden', () async {
+    test('Already friends cannot send a request', () async {
       final user1Id = UserId.create();
       final user2Id = UserId.create();
 

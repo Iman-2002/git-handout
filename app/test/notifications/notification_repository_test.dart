@@ -17,7 +17,7 @@ void main() {
       user2Id = UserId.create();
     });
 
-    test('Benachrichtigung kann gespeichert und gefunden werden', () async {
+    test('Notification can be saved and found', () async {
       final notification = Notification.create(
         userId: user1Id,
         type: NotificationType.todoAssigned,
@@ -33,30 +33,30 @@ void main() {
       expect(result.message, 'Neue Aufgabe');
     });
 
-    test('Nur Benachrichtigungen des gesuchten Benutzers werden gefunden',
+    test('Only notifications for the specified user are returned',
         () async {
-      final notification1 = Notification.create(
-        userId: user1Id,
-        type: NotificationType.friendRequestSent,
-        message: 'Anfrage erhalten',
-      );
+          final notification1 = Notification.create(
+            userId: user1Id,
+            type: NotificationType.friendRequestSent,
+            message: 'Anfrage erhalten',
+          );
 
-      final notification2 = Notification.create(
-        userId: user2Id,
-        type: NotificationType.todoCompleted,
-        message: 'Aufgabe abgeschlossen',
-      );
+          final notification2 = Notification.create(
+            userId: user2Id,
+            type: NotificationType.todoCompleted,
+            message: 'Aufgabe abgeschlossen',
+          );
 
-      await repository.save(notification1);
-      await repository.save(notification2);
+          await repository.save(notification1);
+          await repository.save(notification2);
 
-      final results = await repository.searchNotification(user1Id);
+          final results = await repository.searchNotification(user1Id);
 
-      expect(results, hasLength(1));
-      expect(results.first.userId, user1Id);
+          expect(results, hasLength(1));
+          expect(results.first.userId, user1Id);
     });
 
-    test('Benutzer ohne Benachrichtigungen erhält leere Liste', () async {
+    test('User without notifications receives empty list', () async {
       final results = await repository.searchNotification(user1Id);
 
       expect(results, isEmpty);

@@ -15,7 +15,7 @@ void main() {
       );
     });
 
-    test('Neuer Teilnehmer ist zunächst eingeladen', () {
+    test('New participant is initially invited', () {
       expect(
         participant.invitationStatus,
         InvitationStatus.pending,
@@ -27,7 +27,7 @@ void main() {
       );
     });
 
-    test('Ausstehende Einladung kann angenommen werden', () {
+    test('Pending invitation can be accepted', () {
       participant.accept();
 
       expect(
@@ -36,7 +36,7 @@ void main() {
       );
     });
 
-    test('Ausstehende Einladung kann abgelehnt werden', () {
+    test('Pending invitation can be declined', () {
       participant.decline();
 
       expect(
@@ -45,7 +45,7 @@ void main() {
       );
     });
 
-    test('Abgelehnte Einladung kann nicht angenommen werden', () {
+    test('Declined invitation cannot be accepted', () {
       participant.decline();
 
       expect(
@@ -54,7 +54,7 @@ void main() {
       );
     });
 
-    test('Angenommene Einladung kann nicht abgelehnt werden', () {
+    test('Accepted invitation cannot be declined', () {
       participant.accept();
 
       expect(
@@ -63,7 +63,7 @@ void main() {
       );
     });
 
-    test('Akzeptierter Teilnehmer kann Todo abschließen', () {
+    test('Accepted participant can complete the todo', () {
       participant.accept();
       participant.complete();
 
@@ -73,14 +73,14 @@ void main() {
       );
     });
 
-    test('Teilnehmer mit ausstehender Einladung darf nicht abschließen', () {
+    test('Participant with pending invitation cannot complete the todo', () {
       expect(
         () => participant.complete(),
         throwsStateError,
       );
     });
 
-    test('Teilnehmer mit abgelehnter Einladung darf nicht abschließen', () {
+    test('Participant with declined invitation cannot complete the todo', () {
       participant.decline();
 
       expect(

@@ -12,11 +12,11 @@ void main() {
       userId = UserId.create();
     });
 
-    test('Neue Benachrichtigung ist ungelesen', () {
+    test('New notification is unread', () {
       final notification = Notification.create(
         userId: userId,
         type: NotificationType.friendRequestSent,
-        message: 'Du hast eine Freundschaftsanfrage erhalten.',
+        message: 'You have received a friend request.',
       );
 
       expect(notification.id.value, isNotEmpty);
@@ -24,11 +24,11 @@ void main() {
       expect(notification.isRead, isFalse);
     });
 
-    test('Benachrichtigung kann als gelesen markiert werden', () {
+    test('Notification can be marked as read', () {
       final notification = Notification.create(
         userId: userId,
         type: NotificationType.todoAssigned,
-        message: 'Dir wurde eine Aufgabe zugewiesen.',
+        message: 'You have been assigned a task.',
       );
 
       notification.markAsRead();
@@ -36,11 +36,11 @@ void main() {
       expect(notification.isRead, isTrue);
     });
 
-    test('Erneutes Markieren als gelesen bleibt gültig', () {
+    test('Marking as read multiple times remains valid', () {
       final notification = Notification.create(
         userId: userId,
         type: NotificationType.todoCompleted,
-        message: 'Eine Aufgabe wurde abgeschlossen.',
+        message: 'You have completed a task.',
       );
 
       notification.markAsRead();

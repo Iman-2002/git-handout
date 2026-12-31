@@ -17,7 +17,7 @@ void main() {
       receiverId = UserId.create();
     });
 
-    test('Gültige Freundschaftsanfrage erzeugt keine Fehler', () {
+    test('Valid friend request generates no errors', () {
       final errors = FriendshipValidator.validateRequest(
         senderId: senderId,
         receiverId: receiverId,
@@ -28,7 +28,7 @@ void main() {
       expect(errors, isEmpty);
     });
 
-    test('Freundschaftsanfrage an sich selbst wird erkannt', () {
+    test('Friend request to oneself is detected', () {
       final errors = FriendshipValidator.validateRequest(
         senderId: senderId,
         receiverId: senderId,
@@ -44,7 +44,7 @@ void main() {
       );
     });
 
-    test('Bereits bestehende Freundschaft wird erkannt', () {
+    test('Already existing friendship is detected', () {
       final errors = FriendshipValidator.validateRequest(
         senderId: senderId,
         receiverId: receiverId,
@@ -60,7 +60,7 @@ void main() {
       );
     });
 
-    test('Doppelte Freundschaftsanfrage wird erkannt', () {
+    test('Duplicate friend request is detected', () {
       final errors = FriendshipValidator.validateRequest(
         senderId: senderId,
         receiverId: receiverId,
@@ -76,7 +76,7 @@ void main() {
       );
     });
 
-    test('Offene Anfrage darf bearbeitet werden', () {
+    test('Open request can be edited', () {
       final errors = FriendshipValidator.validateStatusChange(
         currentStatus: RequestStatus.pending,
       );
@@ -84,7 +84,7 @@ void main() {
       expect(errors, isEmpty);
     });
 
-    test('Angenommene Anfrage darf nicht erneut bearbeitet werden', () {
+    test('Accepted request cannot be edited again', () {
       final errors = FriendshipValidator.validateStatusChange(
         currentStatus: RequestStatus.accepted,
       );
@@ -97,7 +97,7 @@ void main() {
       );
     });
 
-    test('Abgelehnte Anfrage darf nicht erneut bearbeitet werden', () {
+    test('Declined request cannot be edited again', () {
       final errors = FriendshipValidator.validateStatusChange(
         currentStatus: RequestStatus.declined,
       );
@@ -110,7 +110,7 @@ void main() {
       );
     });
 
-    test('Angenommene Anfrage darf nicht erneut angenommen werden', () {
+    test('Accepted request cannot be accepted again', () {
       final request = FriendRequest.create(
         senderId: senderId,
         receiverId: receiverId,
@@ -124,7 +124,7 @@ void main() {
       );
     });
 
-  test('Abgelehnte Anfrage darf nicht angenommen werden', () {
+  test('Declined request cannot be accepted', () {
     final request = FriendRequest.create(
       senderId: senderId,
       receiverId: receiverId,

@@ -44,7 +44,7 @@ void main() {
       await repository.add(todo);
     });
 
-    test('Nicht befreundeter Benutzer darf nicht eingeladen werden',
+    test('User can invite only a user who is their friend',
         () async {
       final service = TodoApplicationService(
         todoRepository: repository,
@@ -63,7 +63,7 @@ void main() {
       expect(todo.participants, hasLength(1));
     });
 
-    test('Nur Eigentümer darf Teilnehmer einladen', () async {
+    test('Only owner can invite participants', () async {
       final otherUserId = UserId.create();
 
       final service = TodoApplicationService(

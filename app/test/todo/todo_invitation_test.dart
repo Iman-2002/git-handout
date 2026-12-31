@@ -23,7 +23,7 @@ void main() {
       );
     });
 
-    test('Teilnehmer kann eingeladen werden', () {
+    test('Participant can be invited', () {
       todo.inviteParticipant(friendId);
 
       expect(todo.participants, hasLength(2));
@@ -36,7 +36,7 @@ void main() {
       );
     });
 
-    test('Neue Einladung ist zunächst ausstehend', () {
+    test('New invitation is initially pending', () {
       todo.inviteParticipant(friendId);
 
       final participant = todo.participants.firstWhere(
@@ -49,7 +49,7 @@ void main() {
       );
     });
 
-    test('Doppelte Einladung wird verhindert', () {
+    test('Duplicate invitation is prevented', () {
       todo.inviteParticipant(friendId);
 
       expect(
@@ -58,7 +58,7 @@ void main() {
       );
     });
 
-    test('Einladung kann angenommen werden', () {
+    test('Invitation can be accepted', () {
       todo.inviteParticipant(friendId);
       todo.acceptInvitation(friendId);
 
