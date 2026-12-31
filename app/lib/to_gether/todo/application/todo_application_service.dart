@@ -70,7 +70,7 @@ class TodoApplicationService {
     required UserId inviteeId,
   }) async {
 
-    // 1. Todo aus dem Repository laden
+    // 1. Load the Todo from the repository
     final todo = await todoRepository.findById(todoId);
 
     if (todo == null) {
@@ -79,14 +79,14 @@ class TodoApplicationService {
       );
     }
 
-    // 2. Prüfen, ob der Einladende Eigentümer ist
+    // 2. Check if the inviter is the owner
     if (todo.ownerId != inviterId) {
       throw StateError(
         'Nur der Eigentümer darf Teilnehmer einladen.',
       );
     }
 
-    // 3. Prüfen, ob beide Benutzer befreundet sind
+    // 3. Check if both users are friends
     final areFriends =
         await friendshipLookupPort.areFriends(
       inviterId,
@@ -99,10 +99,10 @@ class TodoApplicationService {
       );
     }
 
-    // 4. Teilnehmer einladen
+    // 4. Invite the participant
     todo.inviteParticipant(inviteeId);
 
-    // 5. Änderungen speichern
+    // 5. Save the changes
     await todoRepository.update(todo);
   }
 

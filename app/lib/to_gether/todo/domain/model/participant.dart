@@ -20,7 +20,7 @@ class Participant {
   void accept() {
     if (invitationStatus != InvitationStatus.pending) {
       throw StateError(
-        'Nur ausstehende Einladungen können angenommen werden.',
+        'Only pending invitations can be accepted.',
       );
     }
     invitationStatus = InvitationStatus.accepted;
@@ -29,7 +29,7 @@ class Participant {
   void decline() {
     if (invitationStatus != InvitationStatus.pending) {
       throw StateError(
-        'Nur ausstehende Einladungen können abgelehnt werden.',
+        'Only pending invitations can be declined.',
       );
     }
     invitationStatus = InvitationStatus.declined;
@@ -38,7 +38,7 @@ class Participant {
   void complete() {
     if (invitationStatus != InvitationStatus.accepted) {
       throw StateError(
-        'Nur Teilnehmer mit angenommener Einladung dürfen ein Todo abschließen.',
+        'Only participants with accepted invitations can complete a todo.',
       );
     }
   participantStatus = TodoStatus.completed;

@@ -71,7 +71,7 @@ class Todo {
 
   participant.complete();
 
-  // Überprüfen, ob alle Teilnehmer das Todo abgeschlossen haben, die das ToDo akzeptiert haben
+  // Check if all participants, who have accepted the invitation, have completed the todo
   final allCompleted = participants
       .where(
         (p) => p.invitationStatus == InvitationStatus.accepted,
@@ -97,7 +97,7 @@ class Todo {
 
     if (alreadyExists) {
       throw Exception(
-        'Benutzer bereits eingeladen',
+        'User already invited',
       );
     }
 
