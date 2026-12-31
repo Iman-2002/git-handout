@@ -33,7 +33,7 @@ class Todo {
 
   factory Todo.create({
     required String title,
-    required String description,
+    String? description,
     required DateTime dueDate,
     required UserId ownerId,
   }) {
@@ -57,7 +57,7 @@ class Todo {
     this.title = title;
   }
 
-  void changeDescription(String description) {
+  void changeDescription(String? description) {
     this.description = description;
   }
 
@@ -71,11 +71,14 @@ class Todo {
 
   participant.complete();
 
-  final allCompleted = participants.every(
-    (p) =>
-        p.participantStatus ==
-        TodoStatus.completed,
-  );
+  // Überprüfen, ob alle Teilnehmer das Todo abgeschlossen haben, die das ToDo akzeptiert haben
+  final allCompleted = participants
+      .where(
+        (p) => p.invitationStatus == InvitationStatus.accepted,
+      )
+      .every(
+        (p) => p.participantStatus == TodoStatus.completed,
+      );
 
   if (allCompleted) {
     status = TodoStatus.completed;

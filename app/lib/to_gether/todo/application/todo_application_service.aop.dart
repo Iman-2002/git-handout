@@ -26,7 +26,7 @@ class TodoApplicationServiceAopProxy implements TodoApplicationService {
   @override
   Future<Todo> createTodo({
     required String title,
-    required String description,
+    String? description,
     required DateTime dueDate,
     required UserId creatorId,
   }) => _target.createTodo(
@@ -76,12 +76,6 @@ class TodoApplicationServiceAopProxy implements TodoApplicationService {
     inviterId: inviterId,
     inviteeId: inviteeId,
   );
-
-  @override
-  Future<void> acceptInvitation({
-    required TodoId todoId,
-    required UserId userId,
-  }) => _target.acceptInvitation(todoId: todoId, userId: userId);
 
   @override
   Future<void> declineInvitation({

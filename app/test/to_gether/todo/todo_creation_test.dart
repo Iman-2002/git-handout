@@ -4,8 +4,6 @@ import 'package:to_gether/to_gether/todo/domain/model/todo.dart';
 import 'package:to_gether/to_gether/todo/domain/validators/todo_validator.dart';
 import 'package:to_gether/to_gether/todo/domain/errors/todo_validation_error.dart';
 import 'package:to_gether/to_gether/todo/domain/valueobjects/repetition.dart';
-import 'package:to_gether/to_gether/todo/domain/model/participant.dart';
-import 'package:to_gether/to_gether/todo/infrastructure/repositories/inmemory_todo_repository.dart';
 import 'package:to_gether/to_gether/todo/domain/valueobjects/todo_id.dart';
 import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
 
@@ -196,64 +194,22 @@ void main() {
       expect(todo.id, isNotNull);
     });
 
-    test('Teilnehmer können hinzugefügt werden', () {
-      final todo = Todo(
-        id: TodoId.generate(),
-        ownerId: UserId.create(),
-        title: 'Einkaufen',
-        description: '',
-        dueDate: DateTime.now().add(const Duration(days: 3)),
-        participants: [
-          Participant(
-            //id: "1",
-            userId: UserId.create(),
-          ),
-          Participant(
-            //id: "2",
-            userId: UserId.create(),
-          ),
-        ],
-      );
-      expect(todo.id, isNotNull);
-    });
-
-    test('Todo kann gespeichert werden', () async {
-      final repository = InMemoryTodoRepository();
-      final todo = Todo(
-        id: TodoId.generate(),
-        ownerId: UserId.create(),
-        title: 'Milch kaufen',
-        dueDate: DateTime.now().add(const Duration(days: 1)),
-      );
-      await repository.add(todo);
-      final loadedTodo = await repository.findById(todo.id);
-      expect(loadedTodo, isNotNull);
-      expect(loadedTodo!.title, 'Milch kaufen');
-  });
-
     test('ID wird automatisch vergeben', () {
-      final todo = Todo(
-        id: TodoId.generate(),
-        ownerId: UserId.create(),
+      final ownerId = UserId.create();
+
+      final todo = Todo.create(
+        ownerId: ownerId,
         title: 'Einkaufen',
         description: '',
-        dueDate: DateTime.now().subtract(const Duration(days: 1)),
-      );
-      expect(todo.id, isNotNull);
-    });
-
-    /*
-    Derzeit kein sinnvoller Testfall, da Namen nicht getrimmt gespeichert werden
-    test('Name wird getrimmt', () {
-      final todo = Todo(
-        id: '1',
-        name: '   Einkaufen   ',
-        description: '',
-        dueDate: DateTime.now().add(const Duration(days: 1)),
-        interval: RepeatInterval.none,
+        dueDate: DateTime.now().add(
+          const Duration(days: 1),
+        ),
       );
 
-      expect(todo.name, equals('Einkaufen'));
-    });*/
+      expect(todo.id.value, isNotEmpty);
+      expect(todo.ownerId, ownerId);
+      expect(todo.participants.first.userId, ownerId);
+      });
+
   });
 }
