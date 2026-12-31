@@ -1,29 +1,27 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 
-// Pfade ggf. an deine Ordnerstruktur anpassen:
-import '../../application/services/auth_application_service.dart';
-import '../../application/services/user_application_service.dart';
+import '../../application/auth_application_service.dart';
+import '../../application/user_application_service.dart';
 import '../../infrastructure/repositories/firebase_user_repository.dart';
 import 'account_page.dart';
-import 'register_page.dart';
 
-class LoginPage extends StatefulWidget {
+class RegisterPage extends StatefulWidget {
   final UserApplicationService? userApplicationService;
   final AuthApplicationService? authApplicationService;
 
-  const LoginPage({
+  const RegisterPage({
     super.key,
     this.userApplicationService,
     this.authApplicationService,
   });
 
   @override
-  State<LoginPage> createState() => _LoginPageState();
+  State<RegisterPage> createState() => _RegisterPageState();
 }
 
-class _LoginPageState extends State<LoginPage> {
+class _RegisterPageState extends State<RegisterPage> {
+  final emailController = TextEditingController();
   final usernameController = TextEditingController();
   final passwordController = TextEditingController();
 
@@ -45,26 +43,34 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   void dispose() {
+    emailController.dispose();
     usernameController.dispose();
     passwordController.dispose();
     super.dispose();
   }
 
-  Future<void> _login() async {
+  void _showError(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  Future<void> _register() async {
+    final email = emailController.text.trim();
     final username = usernameController.text.trim();
     final password = passwordController.text;
 
-    if (username.isEmpty || password.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Bitte Username und Passwort eingeben.')),
-      );
+    if (email.isEmpty || username.isEmpty || password.isEmpty) {
+      _showError('Bitte E-Mail, Username und Passwort ausfüllen.');
       return;
     }
 
     setState(() => isLoading = true);
 
     try {
-      await authService.loginWithUsername(
+      await authService.register(
+        email: email,
         username: username,
         password: password,
       );
@@ -78,16 +84,12 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
       );
-    } on FirebaseAuthException catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Login fehlgeschlagen (${e.code})')),
-      );
+    } on ArgumentError catch (e) {
+      _showError(e.message?.toString() ?? 'Ungültige Eingabe.');
+    } on StateError catch (e) {
+      _showError(e.message);
     } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Fehler: $e')),
-      );
+      _showError('Fehler: $e');
     } finally {
       if (mounted) {
         setState(() => isLoading = false);
@@ -98,12 +100,21 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Anmelden')),
+      appBar: AppBar(title: const Text('Registrieren')),
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            TextField(
+              controller: emailController,
+              keyboardType: TextInputType.emailAddress,
+              decoration: const InputDecoration(
+                labelText: 'E-Mail',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 16),
             TextField(
               controller: usernameController,
               decoration: const InputDecoration(
@@ -124,24 +135,9 @@ class _LoginPageState extends State<LoginPage> {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: isLoading ? null : _login,
-                child: Text(isLoading ? 'Meldet an...' : 'Anmelden'),
+                onPressed: isLoading ? null : _register,
+                child: Text(isLoading ? 'Wird registriert...' : 'Registrieren'),
               ),
-            ),
-            const SizedBox(height: 12),
-            TextButton(
-              onPressed: isLoading
-                  ? null
-                  : () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => RegisterPage(
-                            userApplicationService: userApplicationService,
-                          ),
-                        ),
-                      );
-                    },
-              child: const Text('Noch kein Konto? Registrieren'),
             ),
           ],
         ),

@@ -1,41 +1,122 @@
-import '../valueobjects/user_id.dart';
+import 'package:uuid/uuid.dart';
 
 class User {
-  final UserId id;
+  static const _uuid = Uuid();
 
-  String username;
-  String email;
-  String passwordHash;
+  final String id;
+  final String email;
+  final String username;
+  final String password;
 
-  User({
+  User._({
     required this.id,
-    required this.username,
     required this.email,
-    required this.passwordHash,
+    required this.username,
+    required this.password,
   });
 
-  factory User.register({
-    required String username,
+  factory User.create({
     required String email,
-    required String passwordHash,
+    required String username,
+    required String password,
   }) {
-    return User(
-      id: UserId.create(),
-      username: username,
-      email: email,
-      passwordHash: passwordHash,
+    final normalizedEmail = _validateEmail(email);
+    final trimmedUsername = _validateUsername(username);
+    validatePassword(password);
+
+    return User._(
+      id: _uuid.v4(),
+      email: normalizedEmail,
+      username: trimmedUsername,
+      password: password,
     );
   }
 
-  void changeUsername(String value) {
-    username = value;
+  factory User.fromMap({
+    required String id,
+    required String email,
+    required String username,
+    String password = '',
+  }) {
+    return User._(
+      id: id,
+      email: email.trim().toLowerCase(),
+      username: username.trim(),
+      password: password,
+    );
   }
 
-  void changeEmail(String value) {
-    email = value;
+  User copyWith({
+    String? email,
+    String? username,
+    String? password,
+  }) {
+    return User._(
+      id: id,
+      email: email ?? this.email,
+      username: username ?? this.username,
+      password: password ?? this.password,
+    );
   }
 
-  void changePassword(String hash) {
-    passwordHash = hash;
+    User changeUsername(String newUsername) {
+    final trimmed = _validateUsername(newUsername);
+    if (username.trim().toLowerCase() == trimmed.toLowerCase()) {
+      throw StateError(
+        'Der neue Username ist gleich wie dein aktueller Username.',
+      );
+    }
+    return copyWith(username: trimmed);
   }
+
+  User changeEmail(String newEmail) {
+    final normalized = _validateEmail(newEmail);
+    if (email.trim().toLowerCase() == normalized) {
+      throw StateError(
+        'Die neue E-Mail-Adresse ist gleich wie deine aktuelle E-Mail-Adresse.',
+      );
+    }
+    return copyWith(email: normalized);
+  }
+
+  static String _validateEmail(String email) {
+    final normalized = email.trim().toLowerCase();
+    if (normalized.isEmpty || !normalized.contains('@')) {
+      throw ArgumentError('Bitte eine gültige E-Mail-Adresse eingeben.');
+    }
+    return normalized;
+  }
+
+  static String _validateUsername(String username) {
+    final trimmed = username.trim();
+    if (trimmed.isEmpty) {
+      throw ArgumentError('Username darf nicht leer sein.');
+    }
+    return trimmed;
+  }
+
+  static void validatePassword(String password) {
+    if (password.length < 6) {
+      throw ArgumentError('Das Passwort muss mindestens 6 Zeichen lang sein.');
+    }
+  }
+
+  User changePassword(String newPassword) {
+    validatePassword(newPassword);
+    if (password.isNotEmpty && password == newPassword) {
+      throw StateError(
+        'Das neue Passwort ist gleich wie dein aktuelles Passwort.',
+      );
+    }
+    return copyWith(password: newPassword);
+  }
+
+    void ensureCanBeDeleted() {
+    if (id.trim().isEmpty) {
+      throw StateError('Benutzer-ID fehlt für das Löschen.');
+    }
+  }
+
+
+
 }
