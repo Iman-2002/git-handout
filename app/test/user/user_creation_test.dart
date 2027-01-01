@@ -5,7 +5,7 @@ import 'package:to_gether/to_gether/identity/domain/errors/user_validation_error
 
 void main() {
   group('UserValidator', () {
-    test('Gültige Benutzerdaten erzeugen keine Fehler', () {
+    test('Valid user data does not produce errors', () {
       final errors = UserValidator.validate(
         username: 'MaxMustermann',
         email: 'max@example.com',
@@ -15,7 +15,7 @@ void main() {
       expect(errors, isEmpty);
     });
 
-    test('Leerer Benutzername wird erkannt', () {
+    test('Empty username is detected', () {
       final errors = UserValidator.validate(
         username: '',
         email: 'max@example.com',
@@ -28,7 +28,7 @@ void main() {
       );
     });
 
-    test('Zu kurzer Benutzername wird erkannt', () {
+    test('Username too short is detected', () {
       final errors = UserValidator.validate(
         username: 'Ma',
         email: 'max@example.com',
@@ -41,7 +41,7 @@ void main() {
       );
     });
 
-    test('Zu langer Benutzername wird erkannt', () {
+    test('Username too long is detected', () {
       final errors = UserValidator.validate(
         username: 'A' * 31,
         email: 'max@example.com',
@@ -54,7 +54,7 @@ void main() {
       );
     });
 
-    test('Ungültige E-Mail wird erkannt', () {
+    test('Invalid email is detected', () {
       final errors = UserValidator.validate(
         username: 'MaxMustermann',
         email: 'ungueltige-email',
@@ -67,7 +67,7 @@ void main() {
       );
     });
 
-    test('Zu kurzes Passwort wird erkannt', () {
+    test('Password too short is detected', () {
       final errors = UserValidator.validate(
         username: 'MaxMustermann',
         email: 'max@example.com',
@@ -80,7 +80,7 @@ void main() {
       );
     });
 
-    test('Mehrere Fehler werden gleichzeitig erkannt', () {
+    test('Multiple errors are detected simultaneously', () {
       final errors = UserValidator.validate(
         username: '',
         email: 'ungueltig',

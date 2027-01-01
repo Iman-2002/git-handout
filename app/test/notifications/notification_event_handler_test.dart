@@ -17,7 +17,7 @@ void main() {
       receiverId = UserId.fromFirebaseAuth('uid-receiver-notification-1');
     });
 
-    test('Freundschaftsanfrage erzeugt eine Benachrichtigung', () async {
+    test('Friendship request sent creates a notification', () async {
       await handler.handleFriendshipRequestSent(
         receiverId: receiverId,
         senderName: 'Max',
@@ -36,8 +36,7 @@ void main() {
       );
     });
 
-    test('Angenommene Freundschaftsanfrage erzeugt Benachrichtigung',
-        () async {
+    test('Accepted friendship request creates notification', () async {
       await handler.handleFriendshipRequestAccepted(
         receiverId: receiverId,
         username: 'Lisa',
@@ -52,7 +51,7 @@ void main() {
       );
     });
 
-    test('Todo-Zuweisung erzeugt eine Benachrichtigung', () async {
+    test('Todo assignment creates a notification', () async {
       await handler.handleTodoAssigned(
         receiverId: receiverId,
         todoTitle: 'Einkaufen',
@@ -71,7 +70,7 @@ void main() {
       );
     });
 
-    test('Todo-Abschluss erzeugt eine Benachrichtigung', () async {
+    test('Todo completion creates a notification', () async {
       await handler.handleTodoCompleted(
         receiverId: receiverId,
         todoTitle: 'Wohnung putzen',

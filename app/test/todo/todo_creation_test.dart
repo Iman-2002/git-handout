@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
+import 'package:to_gether/to_gether/todo/domain/errors/todo_validation_error.dart';
 import 'package:to_gether/to_gether/todo/domain/model/enums/repeat_type.dart';
+import 'package:to_gether/to_gether/todo/domain/model/participant.dart';
 import 'package:to_gether/to_gether/todo/domain/model/todo.dart';
 import 'package:to_gether/to_gether/todo/domain/validators/todo_validator.dart';
-import 'package:to_gether/to_gether/todo/domain/errors/todo_validation_error.dart';
 import 'package:to_gether/to_gether/todo/domain/valueobjects/repetition.dart';
-import 'package:to_gether/to_gether/todo/domain/model/participant.dart';
-import 'package:to_gether/to_gether/todo/infrastructure/repositories/inmemory_todo_repository.dart';
 import 'package:to_gether/to_gether/todo/domain/valueobjects/todo_id.dart';
-import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
+import 'package:to_gether/to_gether/todo/infrastructure/repositories/inmemory_todo_repository.dart';
 
 void main() {
   group('Todo Creation', () {
@@ -26,7 +26,7 @@ void main() {
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
     });
 
-    test('Todo ohne Beschreibung kann erstellt werden', () {
+    test('Todo without description can be created', () {
       final todo = Todo(
         id: TodoId.generate(),
         ownerId: ownerId,
@@ -37,7 +37,7 @@ void main() {
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
     });
 
-    test('Name darf nicht leer sein', () {
+    test('Name must not be empty', () {
       final todo = Todo(
         id: TodoId.generate(),
         ownerId: ownerId,
@@ -51,7 +51,7 @@ void main() {
       );
     });
 
-    test('Name darf nicht nur Leerzeichen enthalten', () {
+    test('Name must not contain only whitespace', () {
       final todo = Todo(
         id: TodoId.generate(),
         ownerId: ownerId,
@@ -65,7 +65,7 @@ void main() {
       );
     });
 
-    test('Name darf nicht nur Tabs enthalten', () {
+    test('Name must not contain only tabs', () {
       final todo = Todo(
         id: TodoId.generate(),
         ownerId: ownerId,
@@ -79,7 +79,7 @@ void main() {
       );
     });
 
-    test('Name darf nicht nur Zeilen enthalten', () {
+    test('Name must not contain only newlines', () {
       final todo = Todo(
         id: TodoId.generate(),
         ownerId: ownerId,
@@ -93,7 +93,7 @@ void main() {
       );
     });
 
-    test('Name mit einem Zeichen ist gültig', () {
+    test('Name with one character is valid', () {
       final todo = Todo(
         id: TodoId.generate(),
         ownerId: ownerId,
@@ -107,7 +107,7 @@ void main() {
       );
     });
 
-    test('Name mit maximaler Länge ist gültig', () {
+    test('Name with maximum length is valid', () {
       final todo = Todo(
         id: TodoId.generate(),
         ownerId: ownerId,
@@ -119,7 +119,7 @@ void main() {
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
     });
 
-    test('Name mit mehr als 100 Zeichen ist ungültig', () {
+    test('Name with more than 100 characters is invalid', () {
       final todo = Todo(
         id: TodoId.generate(),
         ownerId: ownerId,
@@ -133,7 +133,7 @@ void main() {
       );
     });
 
-    test('Beschreibung mit mehr als 5000 Zeichen ist ungültig', () {
+    test('Description with more than 5000 characters is invalid', () {
       final todo = Todo(
         id: TodoId.generate(),
         ownerId: ownerId,
@@ -147,7 +147,7 @@ void main() {
       );
     });
 
-    test('Fälligkeitsdatum heute ist gültig', () {
+    test('Due date today is valid', () {
       final todo = Todo(
         id: TodoId.generate(),
         ownerId: ownerId,
@@ -159,7 +159,7 @@ void main() {
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
     });
 
-    test('Fälligkeitsdatum in der Zukunft ist gültig', () {
+    test('Due date in the future is valid', () {
       final todo = Todo(
         id: TodoId.generate(),
         ownerId: ownerId,
@@ -171,7 +171,7 @@ void main() {
       expect(TodoValidator.validate(todo).isEmpty, isTrue);
     });
 
-    test('Fälligkeitsdatum in der Vergangenheit ist ungültig', () {
+    test('Due date in the past is invalid', () {
       final todo = Todo(
         id: TodoId.generate(),
         ownerId: ownerId,
@@ -185,7 +185,7 @@ void main() {
       );
     });
 
-    test('Wiederholung kann angegeben werden', () {
+    test('Repetition can be specified', () {
       final todo = Todo(
         id: TodoId.generate(),
         ownerId: ownerId,
@@ -208,14 +208,8 @@ void main() {
         description: '',
         dueDate: DateTime.now().add(const Duration(days: 3)),
         participants: [
-          Participant(
-            //id: "1",
-            userId: participant1Id,
-          ),
-          Participant(
-            //id: "2",
-            userId: participant2Id,
-          ),
+          Participant(userId: participant1Id),
+          Participant(userId: participant2Id),
         ],
       );
       expect(todo.id, isNotNull);
@@ -245,19 +239,5 @@ void main() {
       );
       expect(todo.id, isNotNull);
     });
-
-    /*
-    Derzeit kein sinnvoller Testfall, da Namen nicht getrimmt gespeichert werden
-    test('Name wird getrimmt', () {
-      final todo = Todo(
-        id: '1',
-        name: '   Einkaufen   ',
-        description: '',
-        dueDate: DateTime.now().add(const Duration(days: 1)),
-        interval: RepeatInterval.none,
-      );
-
-      expect(todo.name, equals('Einkaufen'));
-    });*/
   });
 }

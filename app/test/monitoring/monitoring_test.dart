@@ -16,7 +16,7 @@ void main() {
     MonitoringAspect.register();
   });
 
-  test('Monitoring beim Suchen eines Todos', () async {
+  test('Performance monitoring for finding a todo', () async {
     final todoRepository = InMemoryTodoRepository();
     final friendshipRepository = InMemoryFriendshipRepository();
 

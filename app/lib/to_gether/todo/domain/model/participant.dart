@@ -3,9 +3,8 @@ import '../model/enums/todo_status.dart';
 import '../../../identity/domain/valueobjects/user_id.dart';
 
 class Participant {
-  //final String id;
 
-   final UserId userId;
+  final UserId userId;
 
   TodoStatus participantStatus;
 
@@ -19,14 +18,29 @@ class Participant {
   });
 
   void accept() {
+    if (invitationStatus != InvitationStatus.pending) {
+      throw StateError(
+        'Only pending invitations can be accepted.',
+      );
+    }
     invitationStatus = InvitationStatus.accepted;
   }
 
   void decline() {
+    if (invitationStatus != InvitationStatus.pending) {
+      throw StateError(
+        'Only pending invitations can be declined.',
+      );
+    }
     invitationStatus = InvitationStatus.declined;
   }
   
   void complete() {
+    if (invitationStatus != InvitationStatus.accepted) {
+      throw StateError(
+        'Only participants with accepted invitations can complete a todo.',
+      );
+    }
   participantStatus = TodoStatus.completed;
-}
+  }
 }
