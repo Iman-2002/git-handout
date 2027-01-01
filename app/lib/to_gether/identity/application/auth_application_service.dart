@@ -29,37 +29,49 @@ class AuthApplicationService {
     required String username,
     required String password,
   }) async {
-    final candidateUser = User.create(
+    final draft = User.createDraft(
       email: email,
       username: username,
       password: password,
     );
 
-    final existingByUsername =
-        await userRepository.findByUsername(candidateUser.username);
+    final existingByUsername = await userRepository.findByUsername(
+      draft.username,
+    );
     if (existingByUsername != null) {
       throw StateError('Dieser Username ist bereits vergeben.');
     }
 
-    final existingByEmail =
-        await userRepository.findByEmail(candidateUser.email);
+    final existingByEmail = await userRepository.findByEmail(draft.email);
     if (existingByEmail != null) {
       throw StateError('Diese E-Mail-Adresse ist bereits registriert.');
     }
 
     final credential = await firebaseAuth.createUserWithEmailAndPassword(
-      email: candidateUser.email,
-      password: candidateUser.password,
+      email: draft.email,
+      password: draft.password,
     );
 
-    final newUser = User.fromMap(
-      id: credential.user!.uid,
-      email: candidateUser.email,
-      username: candidateUser.username,
-      password: candidateUser.password,
+    final firebaseUser = credential.user;
+    if (firebaseUser == null) {
+      throw StateError('Firebase hat keinen Benutzer zurückgegeben.');
+    }
+
+    final newUser = User.fromFirebaseAuth(
+      uid: firebaseUser.uid,
+      email: draft.email,
+      username: draft.username,
+      password: draft.password,
     );
 
-    await userRepository.save(newUser);
+    try {
+      await userRepository.save(newUser);
+    } catch (_) {
+      // Verwaisten Auth-Account entfernen, falls Firestore fehlschlägt
+      await firebaseUser.delete();
+      rethrow;
+    }
+
     _currentSessionUser = newUser;
     return newUser;
   }
@@ -164,7 +176,9 @@ class AuthApplicationService {
 
       final email = authUser.email;
       if (email == null || email.isEmpty) {
-        throw StateError('Für dieses Konto ist keine E-Mail-Adresse hinterlegt.');
+        throw StateError(
+          'Für dieses Konto ist keine E-Mail-Adresse hinterlegt.',
+        );
       }
 
       final credential = fb_auth.EmailAuthProvider.credential(

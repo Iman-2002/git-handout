@@ -14,7 +14,7 @@ void main() {
     setUp(() {
       repository = InMemoryNotificationRepository();
       handler = NotificationEventHandler(repository);
-      receiverId = UserId.create();
+      receiverId = UserId.fromFirebaseAuth('uid-receiver-notification-1');
     });
 
     test('Friendship request sent creates a notification', () async {
@@ -23,8 +23,7 @@ void main() {
         senderName: 'Max',
       );
 
-      final notifications =
-          await repository.searchNotification(receiverId);
+      final notifications = await repository.searchNotification(receiverId);
 
       expect(notifications, hasLength(1));
       expect(
@@ -43,8 +42,7 @@ void main() {
         username: 'Lisa',
       );
 
-      final notifications =
-          await repository.searchNotification(receiverId);
+      final notifications = await repository.searchNotification(receiverId);
 
       expect(notifications, hasLength(1));
       expect(
@@ -59,8 +57,7 @@ void main() {
         todoTitle: 'Einkaufen',
       );
 
-      final notifications =
-          await repository.searchNotification(receiverId);
+      final notifications = await repository.searchNotification(receiverId);
 
       expect(notifications, hasLength(1));
       expect(
@@ -79,8 +76,7 @@ void main() {
         todoTitle: 'Wohnung putzen',
       );
 
-      final notifications =
-          await repository.searchNotification(receiverId);
+      final notifications = await repository.searchNotification(receiverId);
 
       expect(notifications, hasLength(1));
       expect(

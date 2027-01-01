@@ -1,10 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
+import 'package:to_gether/to_gether/todo/application/todo_application_service.dart';
 import 'package:to_gether/to_gether/todo/domain/model/todo.dart';
 import 'package:to_gether/to_gether/todo/domain/ports/friendship_lookup_port.dart';
 import 'package:to_gether/to_gether/todo/infrastructure/repositories/inmemory_todo_repository.dart';
-import 'package:to_gether/to_gether/todo/application/todo_application_service.dart';
-import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
 
 class FakeFriendshipLookupPort implements FriendshipLookupPort {
   final bool areUsersFriends;
@@ -30,8 +29,8 @@ void main() {
     setUp(() async {
       repository = InMemoryTodoRepository();
 
-      ownerId = UserId.create();
-      friendId = UserId.create();
+      ownerId = UserId.fromFirebaseAuth('uid-todo-owner-1');
+      friendId = UserId.fromFirebaseAuth('uid-todo-friend-1');
 
       todo = Todo.create(
         ownerId: ownerId,
@@ -44,8 +43,7 @@ void main() {
       await repository.add(todo);
     });
 
-    test('User can invite only a user who is their friend',
-        () async {
+    test('User can invite only a user who is their friend', () async {
       final service = TodoApplicationService(
         todoRepository: repository,
         friendshipLookupPort: FakeFriendshipLookupPort(false),
@@ -64,7 +62,7 @@ void main() {
     });
 
     test('Only owner can invite participants', () async {
-      final otherUserId = UserId.create();
+      final otherUserId = UserId.fromFirebaseAuth('uid-todo-other-1');
 
       final service = TodoApplicationService(
         todoRepository: repository,

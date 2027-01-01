@@ -1,13 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
 import 'package:to_gether/to_gether/todo/domain/model/todo.dart';
 import 'package:to_gether/to_gether/todo/infrastructure/repositories/inmemory_todo_repository.dart';
-import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
 
 void main() {
   group('Todo Save', () {
-
     test('Todo can be saved', () async {
-      final ownerId = UserId.create();
+      final ownerId = UserId.fromFirebaseAuth('uid-todo-save-owner-1');
       final repository = InMemoryTodoRepository();
       final todo = Todo.create(
         ownerId: ownerId,
@@ -19,7 +18,5 @@ void main() {
       expect(loadedTodo, isNotNull);
       expect(loadedTodo!.title, 'Milch kaufen');
     });
-
-
   });
 }

@@ -1,9 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:to_gether/to_gether/todo/domain/model/participant.dart';
+import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
 import 'package:to_gether/to_gether/todo/domain/model/enums/invitation_status.dart';
 import 'package:to_gether/to_gether/todo/domain/model/enums/todo_status.dart';
-import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
+import 'package:to_gether/to_gether/todo/domain/model/participant.dart';
 
 void main() {
   group('Participant', () {
@@ -11,7 +10,7 @@ void main() {
 
     setUp(() {
       participant = Participant(
-        userId: UserId.create(),
+        userId: UserId.fromFirebaseAuth('uid-participant-1'),
       );
     });
 

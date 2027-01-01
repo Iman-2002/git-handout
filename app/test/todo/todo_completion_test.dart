@@ -1,8 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:to_gether/to_gether/todo/domain/model/todo.dart';
-import 'package:to_gether/to_gether/todo/domain/model/enums/todo_status.dart';
 import 'package:to_gether/to_gether/identity/domain/valueobjects/user_id.dart';
+import 'package:to_gether/to_gether/todo/domain/model/enums/todo_status.dart';
+import 'package:to_gether/to_gether/todo/domain/model/todo.dart';
 
 void main() {
   group('Todo Completion', () {
@@ -11,8 +10,8 @@ void main() {
     late UserId friendId;
 
     setUp(() {
-      ownerId = UserId.create();
-      friendId = UserId.create();
+      ownerId = UserId.fromFirebaseAuth('uid-todo-completion-owner-1');
+      friendId = UserId.fromFirebaseAuth('uid-todo-completion-friend-1');
 
       todo = Todo.create(
         ownerId: ownerId,

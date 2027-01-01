@@ -13,8 +13,8 @@ void main() {
 
     setUp(() {
       repository = InMemoryNotificationRepository();
-      user1Id = UserId.create();
-      user2Id = UserId.create();
+      user1Id = UserId.fromFirebaseAuth('uid-notif-user-1');
+      user2Id = UserId.fromFirebaseAuth('uid-notif-user-2');
     });
 
     test('Notification can be saved and found', () async {

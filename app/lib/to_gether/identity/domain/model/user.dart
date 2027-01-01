@@ -1,8 +1,4 @@
-import 'package:uuid/uuid.dart';
-
 class User {
-  static const _uuid = Uuid();
-
   final String id;
   final String email;
   final String username;
@@ -15,7 +11,8 @@ class User {
     required this.password,
   });
 
-  factory User.create({
+  /// Validiert Eingaben vor dem Firebase-Auth-Signup (ohne lokale ID).
+  factory User.createDraft({
     required String email,
     required String username,
     required String password,
@@ -25,9 +22,27 @@ class User {
     validatePassword(password);
 
     return User._(
-      id: _uuid.v4(),
+      id: '',
       email: normalizedEmail,
       username: trimmedUsername,
+      password: password,
+    );
+  }
+
+  /// Erstellt den Domain-User mit der echten UID aus Firebase Auth.
+  factory User.fromFirebaseAuth({
+    required String uid,
+    required String email,
+    required String username,
+    String password = '',
+  }) {
+    if (uid.trim().isEmpty) {
+      throw ArgumentError('Firebase UID darf nicht leer sein.');
+    }
+    return User._(
+      id: uid.trim(),
+      email: _validateEmail(email),
+      username: _validateUsername(username),
       password: password,
     );
   }
@@ -46,7 +61,7 @@ class User {
     );
   }
 
-  User copyWith({
+    User copyWith({
     String? email,
     String? username,
     String? password,
@@ -59,7 +74,8 @@ class User {
     );
   }
 
-    User changeUsername(String newUsername) {
+
+  User changeUsername(String newUsername) {
     final trimmed = _validateUsername(newUsername);
     if (username.trim().toLowerCase() == trimmed.toLowerCase()) {
       throw StateError(
@@ -111,12 +127,9 @@ class User {
     return copyWith(password: newPassword);
   }
 
-    void ensureCanBeDeleted() {
+  void ensureCanBeDeleted() {
     if (id.trim().isEmpty) {
       throw StateError('Benutzer-ID fehlt für das Löschen.');
     }
   }
-
-
-
 }

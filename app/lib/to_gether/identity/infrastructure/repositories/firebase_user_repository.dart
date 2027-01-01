@@ -11,14 +11,15 @@ class FirebaseUserRepository implements UserRepository {
 
   @override
   Future<void> save(User user) async {
-    await firestore.collection('users').doc(user.id).set(
-      {
-        'uid': user.id,
-        'email': user.email.trim().toLowerCase(),
-        'username': user.username.trim(),
-      },
-      SetOptions(merge: true),
-    );
+    if (user.id.trim().isEmpty) {
+      throw ArgumentError('User-ID (Firebase UID) darf nicht leer sein.');
+    }
+
+    await firestore.collection('users').doc(user.id).set({
+      'uid': user.id,
+      'email': user.email.trim().toLowerCase(),
+      'username': user.username.trim(),
+    }, SetOptions(merge: true));
   }
 
   @override
@@ -56,7 +57,7 @@ class FirebaseUserRepository implements UserRepository {
       username: (data['username'] ?? '') as String,
     );
   }
-  
+
   @override
   Future<User?> findByEmail(String email) async {
     final normalizedEmail = email.trim().toLowerCase();
@@ -79,12 +80,11 @@ class FirebaseUserRepository implements UserRepository {
     );
   }
 
-    @override
+  @override
   Future<void> deleteById(String id) async {
     if (id.trim().isEmpty) {
       throw ArgumentError('Benutzer-ID darf nicht leer sein.');
     }
     await firestore.collection('users').doc(id).delete();
   }
-
 }

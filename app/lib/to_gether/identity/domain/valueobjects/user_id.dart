@@ -1,11 +1,13 @@
-import 'package:uuid/uuid.dart';
-
 import '../../../shared/domain/valueobjects/entity_id.dart';
 
 class UserId extends EntityId {
   UserId(super.value);
 
-  factory UserId.create() {
-    return UserId(const Uuid().v4());
+  factory UserId.fromFirebaseAuth(String uid) {
+    final trimmed = uid.trim();
+    if (trimmed.isEmpty) {
+      throw ArgumentError('Firebase UID darf nicht leer sein.');
+    }
+    return UserId(trimmed);
   }
 }
