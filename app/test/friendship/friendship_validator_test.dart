@@ -13,8 +13,8 @@ void main() {
     late UserId receiverId;
 
     setUp(() {
-      senderId = UserId.create();
-      receiverId = UserId.create();
+      senderId = UserId.fromFirebaseAuth('uid-validator-sender-1');
+      receiverId = UserId.fromFirebaseAuth('uid-validator-receiver-1');
     });
 
     test('Gültige Freundschaftsanfrage erzeugt keine Fehler', () {
@@ -124,19 +124,18 @@ void main() {
       );
     });
 
-  test('Abgelehnte Anfrage darf nicht angenommen werden', () {
-    final request = FriendRequest.create(
-      senderId: senderId,
-      receiverId: receiverId,
-    );
+    test('Abgelehnte Anfrage darf nicht angenommen werden', () {
+      final request = FriendRequest.create(
+        senderId: senderId,
+        receiverId: receiverId,
+      );
 
-    request.decline();
+      request.decline();
 
-    expect(
-      () => request.accept(),
-      throwsStateError,
-    );
-  });
-
+      expect(
+        () => request.accept(),
+        throwsStateError,
+      );
+    });
   });
 }

@@ -9,7 +9,7 @@ void main() {
     late UserId userId;
 
     setUp(() {
-      userId = UserId.create();
+      userId = UserId.fromFirebaseAuth('uid-notification-user-1');
     });
 
     test('Neue Benachrichtigung ist ungelesen', () {
